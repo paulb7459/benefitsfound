@@ -12,8 +12,8 @@ export interface BenefitProgram {
     incomeThreshold?: number; // As percentage of FPL
     veteranStatus?: boolean;
     medicareStatus?: 'none' | 'medicare' | 'medicaid' | 'both';
-    maritalStatus?: 'single' | 'married' | 'widowed' | 'divorced' | 'any';
-    housingStatus?: 'owner' | 'renter' | 'any';
+    maritalStatus?: 'single' | 'married' | 'widowed' | 'divorced';
+    housingStatus?: 'owner' | 'renter';
     disabilityStatus?: boolean;
     lifeEvents?: string[];
   };

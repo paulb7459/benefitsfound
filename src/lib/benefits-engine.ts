@@ -119,7 +119,7 @@ function checkEligibility(
   }
 
   // Medicare/Medicaid status
-  if (program.requirements.medicareStatus && program.requirements.medicareStatus !== 'any') {
+  if (program.requirements.medicareStatus) {
     const hasCorrectStatus = checkMedicareStatus(profile.medicareStatus, program.requirements.medicareStatus);
     if (!hasCorrectStatus) {
       return { 
@@ -132,7 +132,7 @@ function checkEligibility(
   }
 
   // Marital status
-  if (program.requirements.maritalStatus && program.requirements.maritalStatus !== 'any') {
+  if (program.requirements.maritalStatus) {
     if (profile.maritalStatus !== program.requirements.maritalStatus) {
       return { 
         isEligible: false, 
@@ -144,7 +144,7 @@ function checkEligibility(
   }
 
   // Housing status
-  if (program.requirements.housingStatus && program.requirements.housingStatus !== 'any') {
+  if (program.requirements.housingStatus) {
     if (profile.housingStatus !== program.requirements.housingStatus) {
       return { 
         isEligible: false, 
