@@ -1,0 +1,835 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-02-14",
+    "launchStates": ["NY", "FL", "TX", "CA", "PA"],
+    "federalPovertyLevel2026": {
+      "baseAmount": 15650,
+      "perAdditionalPerson": 5580,
+      "alaskaBaseAmount": 19560,
+      "hawaiiBaseAmount": 18000
+    }
+  },
+  "programs": [
+    {
+      "id": "ssi",
+      "name": "Supplemental Security Income (SSI)",
+      "level": "federal",
+      "category": "financial",
+      "description": "Monthly cash payments to aged, blind, and disabled people who have limited income and resources.",
+      "estimatedAnnualValue": 10092,
+      "estimatedMonthlyValue": 841,
+      "howToApply": "Apply online at ssa.gov, call SSA at 1-800-772-1213, or visit your local Social Security office.",
+      "applicationUrl": "https://www.ssa.gov/benefits/ssi/",
+      "eligibility": {
+        "ageRequirement": { "minAge": 65, "orDisabled": true },
+        "income": {
+          "type": "fpl_percent",
+          "individualLimit": 75,
+          "coupleLimit": 75,
+          "description": "Very limited income; 2026 max federal benefit is $841/month for individual"
+        },
+        "assets": {
+          "individualLimit": 2000,
+          "coupleLimit": 3000,
+          "excludes": ["primary_home", "one_vehicle", "burial_plots", "life_insurance_under_1500"]
+        },
+        "disability": "required_or_aged",
+        "citizenship": "us_citizen_or_qualified_alien"
+      },
+      "states": {
+        "NY": { "available": true, "supplement": true, "stateSupplementAmount": 87, "notes": "NY provides state SSI supplement of ~$87/month" },
+        "FL": { "available": true, "supplement": false, "notes": "No state SSI supplement" },
+        "TX": { "available": true, "supplement": false, "notes": "No state SSI supplement" },
+        "CA": { "available": true, "supplement": true, "stateSupplementAmount": 160, "notes": "CA SSP adds ~$160/month on top of federal SSI" },
+        "PA": { "available": true, "supplement": true, "stateSupplementAmount": 27, "notes": "PA provides small state supplement ~$27/month" }
+      },
+      "recertification": { "frequency": "annual", "method": "mail_or_phone" }
+    },
+    {
+      "id": "ssdi",
+      "name": "Social Security Disability Insurance (SSDI)",
+      "level": "federal",
+      "category": "financial",
+      "description": "Monthly benefits for people who can no longer work due to a significant medical condition expected to last at least one year or result in death.",
+      "estimatedAnnualValue": 18000,
+      "estimatedMonthlyValue": 1500,
+      "howToApply": "Apply online at ssa.gov, call 1-800-772-1213, or visit local Social Security office.",
+      "applicationUrl": "https://www.ssa.gov/disability/",
+      "eligibility": {
+        "ageRequirement": { "maxAge": 66, "notes": "Converts to retirement benefits at full retirement age" },
+        "income": {
+          "type": "sga",
+          "sgaLimit": 1550,
+          "description": "Must not be engaged in Substantial Gainful Activity (earning > $1,550/month in 2026)"
+        },
+        "assets": null,
+        "disability": "required",
+        "workHistory": "Must have sufficient work credits (typically 20 credits in last 10 years)",
+        "citizenship": "us_citizen_or_qualified_alien"
+      },
+      "states": {
+        "NY": { "available": true },
+        "FL": { "available": true },
+        "TX": { "available": true },
+        "CA": { "available": true },
+        "PA": { "available": true }
+      },
+      "recertification": { "frequency": "every_1_to_7_years", "method": "continuing_disability_review" }
+    },
+    {
+      "id": "medicare-savings-qmb",
+      "name": "Qualified Medicare Beneficiary (QMB) Program",
+      "level": "federal_state",
+      "category": "healthcare",
+      "description": "Pays Medicare Part A and Part B premiums, deductibles, coinsurance, and copayments.",
+      "estimatedAnnualValue": 2400,
+      "estimatedMonthlyValue": 200,
+      "howToApply": "Apply through your state Medicaid office. In some states you can apply online.",
+      "applicationUrl": "https://www.medicare.gov/medicare-savings-programs",
+      "eligibility": {
+        "ageRequirement": { "minAge": 65, "orDisabled": true },
+        "income": {
+          "type": "fpl_percent",
+          "individualLimit": 100,
+          "coupleLimit": 100,
+          "description": "Income at or below 100% FPL"
+        },
+        "assets": {
+          "individualLimit": 9430,
+          "coupleLimit": 14130
+        },
+        "disability": "not_required",
+        "medicareRequired": true
+      },
+      "states": {
+        "NY": { "available": true, "notes": "Apply through NY LDSS; no asset test in NY" },
+        "FL": { "available": true, "notes": "Apply through FL DCF" },
+        "TX": { "available": true, "notes": "Apply through TX HHSC" },
+        "CA": { "available": true, "notes": "Apply through county social services; CA eliminated asset test" },
+        "PA": { "available": true, "notes": "Apply through PA DHS county assistance office" }
+      },
+      "recertification": { "frequency": "annual", "method": "state_medicaid_review" }
+    },
+    {
+      "id": "medicare-savings-slmb",
+      "name": "Specified Low-Income Medicare Beneficiary (SLMB) Program",
+      "level": "federal_state",
+      "category": "healthcare",
+      "description": "Pays the Medicare Part B premium ($174.70/month in 2026).",
+      "estimatedAnnualValue": 2096,
+      "estimatedMonthlyValue": 175,
+      "howToApply": "Apply through your state Medicaid office.",
+      "applicationUrl": "https://www.medicare.gov/medicare-savings-programs",
+      "eligibility": {
+        "ageRequirement": { "minAge": 65, "orDisabled": true },
+        "income": {
+          "type": "fpl_percent",
+          "individualLimit": 120,
+          "coupleLimit": 120,
+          "description": "Income between 100-120% FPL"
+        },
+        "assets": {
+          "individualLimit": 9430,
+          "coupleLimit": 14130
+        },
+        "disability": "not_required",
+        "medicareRequired": true
+      },
+      "states": {
+        "NY": { "available": true, "notes": "No asset test in NY" },
+        "FL": { "available": true },
+        "TX": { "available": true },
+        "CA": { "available": true, "notes": "No asset test in CA" },
+        "PA": { "available": true }
+      },
+      "recertification": { "frequency": "annual", "method": "state_medicaid_review" }
+    },
+    {
+      "id": "medicare-savings-qi",
+      "name": "Qualifying Individual (QI) Program",
+      "level": "federal_state",
+      "category": "healthcare",
+      "description": "Pays the Medicare Part B premium for individuals with income between 120-135% FPL.",
+      "estimatedAnnualValue": 2096,
+      "estimatedMonthlyValue": 175,
+      "howToApply": "Apply through your state Medicaid office. Must reapply each year; first-come, first-served.",
+      "applicationUrl": "https://www.medicare.gov/medicare-savings-programs",
+      "eligibility": {
+        "ageRequirement": { "minAge": 65, "orDisabled": true },
+        "income": {
+          "type": "fpl_percent",
+          "individualLimit": 135,
+          "coupleLimit": 135,
+          "description": "Income between 120-135% FPL"
+        },
+        "assets": {
+          "individualLimit": 9430,
+          "coupleLimit": 14130
+        },
+        "disability": "not_required",
+        "medicareRequired": true,
+        "notOnMedicaid": true
+      },
+      "states": {
+        "NY": { "available": true },
+        "FL": { "available": true },
+        "TX": { "available": true },
+        "CA": { "available": true },
+        "PA": { "available": true }
+      },
+      "recertification": { "frequency": "annual", "method": "must_reapply_each_year" }
+    },
+    {
+      "id": "medicare-extra-help",
+      "name": "Medicare Extra Help / Low-Income Subsidy (LIS)",
+      "level": "federal",
+      "category": "healthcare",
+      "description": "Helps pay Medicare Part D prescription drug costs — premiums, deductibles, and copays. Can save $5,000+/year on medications.",
+      "estimatedAnnualValue": 5000,
+      "estimatedMonthlyValue": 417,
+      "howToApply": "Apply online at ssa.gov/extrahelp or call 1-800-772-1213.",
+      "applicationUrl": "https://secure.ssa.gov/i1020/start",
+      "eligibility": {
+        "ageRequirement": { "minAge": 65, "orDisabled": true },
+        "income": {
+          "type": "fpl_percent",
+          "individualLimit": 150,
+          "coupleLimit": 150,
+          "description": "Income below 150% FPL for full subsidy"
+        },
+        "assets": {
+          "individualLimit": 16660,
+          "coupleLimit": 33240
+        },
+        "disability": "not_required",
+        "medicareRequired": true
+      },
+      "states": {
+        "NY": { "available": true },
+        "FL": { "available": true },
+        "TX": { "available": true },
+        "CA": { "available": true },
+        "PA": { "available": true }
+      },
+      "recertification": { "frequency": "annual", "method": "ssa_automatic_review" }
+    },
+    {
+      "id": "medicaid",
+      "name": "Medicaid",
+      "level": "federal_state",
+      "category": "healthcare",
+      "description": "Comprehensive health coverage including doctor visits, hospital stays, long-term care, prescription drugs, and more.",
+      "estimatedAnnualValue": 8000,
+      "estimatedMonthlyValue": 667,
+      "howToApply": "Apply through your state Medicaid agency or healthcare.gov.",
+      "applicationUrl": "https://www.healthcare.gov/",
+      "eligibility": {
+        "ageRequirement": null,
+        "income": {
+          "type": "fpl_percent",
+          "individualLimit": 138,
+          "coupleLimit": 138,
+          "description": "138% FPL in expansion states; lower in non-expansion states for non-disabled adults"
+        },
+        "assets": {
+          "individualLimit": 2000,
+          "coupleLimit": 3000,
+          "notes": "Asset test applies to aged/disabled pathway; many states eliminating asset tests"
+        },
+        "disability": "not_required",
+        "citizenship": "us_citizen_or_qualified_alien"
+      },
+      "states": {
+        "NY": { "available": true, "expanded": true, "incomeLimit": 138, "notes": "NY expanded Medicaid; no asset test for MAGI groups" },
+        "FL": { "available": true, "expanded": false, "incomeLimit": 88, "notes": "FL has NOT expanded Medicaid; aged/disabled pathway at ~88% FPL" },
+        "TX": { "available": true, "expanded": false, "incomeLimit": 74, "notes": "TX has NOT expanded Medicaid; very limited for non-disabled adults" },
+        "CA": { "available": true, "expanded": true, "incomeLimit": 138, "notes": "Medi-Cal expanded; covers all income-eligible adults including undocumented immigrants" },
+        "PA": { "available": true, "expanded": true, "incomeLimit": 138, "notes": "PA expanded Medicaid" }
+      },
+      "recertification": { "frequency": "annual", "method": "state_renewal" }
+    },
+    {
+      "id": "snap",
+      "name": "SNAP (Supplemental Nutrition Assistance Program)",
+      "level": "federal_state",
+      "category": "food",
+      "description": "Monthly benefits on an EBT card to purchase groceries. Seniors 60+ may qualify with higher income limits through categorical eligibility.",
+      "estimatedAnnualValue": 2304,
+      "estimatedMonthlyValue": 192,
+      "howToApply": "Apply through your state SNAP office, online, or in person at your county DHS office.",
+      "applicationUrl": "https://www.fns.usda.gov/snap/apply",
+      "eligibility": {
+        "ageRequirement": null,
+        "income": {
+          "type": "fpl_percent",
+          "grossIncomeLimit": 130,
+          "netIncomeLimit": 100,
+          "description": "Gross income ≤130% FPL and net income ≤100% FPL; seniors 60+ only need to meet net income test in some states",
+          "seniorSimplifiedRules": true
+        },
+        "assets": {
+          "individualLimit": 2750,
+          "seniorOrDisabledLimit": 4250,
+          "notes": "Many states use broad-based categorical eligibility to eliminate asset test"
+        },
+        "disability": "not_required",
+        "citizenship": "us_citizen_or_qualified_alien"
+      },
+      "states": {
+        "NY": { "available": true, "onlineApplication": "https://mybenefits.ny.gov/", "notes": "NY uses broad-based categorical eligibility; no asset test" },
+        "FL": { "available": true, "onlineApplication": "https://www.myflorida.com/accessflorida/", "notes": "Apply via ACCESS Florida" },
+        "TX": { "available": true, "onlineApplication": "https://www.yourtexasbenefits.com/", "notes": "Apply via Your Texas Benefits" },
+        "CA": { "available": true, "onlineApplication": "https://www.getcalfresh.org/", "notes": "CalFresh; apply via GetCalFresh or BenefitsCal" },
+        "PA": { "available": true, "onlineApplication": "https://www.compass.state.pa.us/", "notes": "Apply via COMPASS" }
+      },
+      "recertification": { "frequency": "every_12_to_24_months", "method": "state_renewal_form", "seniorSimplified": true }
+    },
+    {
+      "id": "liheap",
+      "name": "LIHEAP (Low Income Home Energy Assistance Program)",
+      "level": "federal_state",
+      "category": "utilities",
+      "description": "Helps pay heating and cooling bills. May also cover energy crisis intervention and weatherization.",
+      "estimatedAnnualValue": 800,
+      "estimatedMonthlyValue": null,
+      "howToApply": "Apply through your state or local LIHEAP agency. Seasonal program — apply when enrollment opens.",
+      "applicationUrl": "https://www.acf.hhs.gov/ocs/liheap-state-and-territory-contact-listing",
+      "eligibility": {
+        "ageRequirement": null,
+        "income": {
+          "type": "fpl_percent",
+          "individualLimit": 150,
+          "coupleLimit": 150,
+          "description": "Generally at or below 150% FPL or 60% state median income, whichever is higher"
+        },
+        "assets": null,
+        "disability": "not_required",
+        "seniorPriority": true
+      },
+      "states": {
+        "NY": { "available": true, "programName": "HEAP", "applicationUrl": "https://otda.ny.gov/programs/heap/", "notes": "NY HEAP; priority for seniors 60+; regular and emergency components" },
+        "FL": { "available": true, "applicationUrl": "https://www.floridajobs.org/community-planning-and-development/community-services/low-income-home-energy-assistance-program", "notes": "FL focuses on cooling assistance due to climate" },
+        "TX": { "available": true, "programName": "CEAP", "applicationUrl": "https://www.tdhca.state.tx.us/community-affairs/ceap/", "notes": "Comprehensive Energy Assistance Program" },
+        "CA": { "available": true, "applicationUrl": "https://www.csd.ca.gov/Pages/Home-Energy-Assistance-Program.aspx", "notes": "Administered through community action agencies" },
+        "PA": { "available": true, "programName": "LIHEAP", "applicationUrl": "https://www.compass.state.pa.us/", "notes": "Apply via COMPASS; cash and crisis grants available" }
+      },
+      "recertification": { "frequency": "annual", "method": "seasonal_reapplication" }
+    },
+    {
+      "id": "va-pension",
+      "name": "VA Veterans Pension",
+      "level": "federal",
+      "category": "financial",
+      "description": "Tax-free monthly benefit for wartime veterans with limited income who are age 65+ or permanently disabled.",
+      "estimatedAnnualValue": 16551,
+      "estimatedMonthlyValue": 1379,
+      "howToApply": "Apply online at va.gov, by mail (VA Form 21P-527EZ), or through a VA-accredited representative.",
+      "applicationUrl": "https://www.va.gov/pension/how-to-apply/",
+      "eligibility": {
+        "ageRequirement": { "minAge": 65, "orDisabled": true },
+        "income": {
+          "type": "va_means_test",
+          "maxAnnualIncome": 16551,
+          "description": "Countable income must be below the Maximum Annual Pension Rate (MAPR)"
+        },
+        "assets": {
+          "netWorthLimit": 155356,
+          "notes": "Combined net worth including assets (excluding home and vehicle) must be below limit"
+        },
+        "disability": "not_required_if_aged",
+        "veteranStatus": "required",
+        "wartimeService": true,
+        "minimumServiceDays": 90
+      },
+      "states": {
+        "NY": { "available": true },
+        "FL": { "available": true },
+        "TX": { "available": true },
+        "CA": { "available": true },
+        "PA": { "available": true }
+      },
+      "recertification": { "frequency": "annual", "method": "eligibility_verification_report" }
+    },
+    {
+      "id": "va-aid-attendance",
+      "name": "VA Aid and Attendance Benefit",
+      "level": "federal",
+      "category": "support",
+      "description": "Enhanced pension benefit for veterans/surviving spouses who need help with daily activities like bathing, dressing, eating. Up to $2,431/month for veterans.",
+      "estimatedAnnualValue": 29172,
+      "estimatedMonthlyValue": 2431,
+      "howToApply": "Apply through VA (Form 21-2680) along with pension application. Need doctor's statement of need for aid.",
+      "applicationUrl": "https://www.va.gov/pension/aid-attendance-housebound/",
+      "eligibility": {
+        "ageRequirement": null,
+        "income": {
+          "type": "va_means_test",
+          "maxAnnualIncome": 29172,
+          "description": "Higher income limit than basic pension due to A&A allowance"
+        },
+        "assets": {
+          "netWorthLimit": 155356
+        },
+        "disability": "required",
+        "needsAidAttendance": true,
+        "veteranStatus": "required_or_surviving_spouse",
+        "wartimeService": true
+      },
+      "states": {
+        "NY": { "available": true },
+        "FL": { "available": true },
+        "TX": { "available": true },
+        "CA": { "available": true },
+        "PA": { "available": true }
+      },
+      "recertification": { "frequency": "annual", "method": "eligibility_verification_report" }
+    },
+    {
+      "id": "section-8-hcv",
+      "name": "Section 8 Housing Choice Voucher (HCV)",
+      "level": "federal",
+      "category": "housing",
+      "description": "Rental assistance voucher that pays a portion of rent directly to landlord. Tenant pays ~30% of income toward rent.",
+      "estimatedAnnualValue": 10800,
+      "estimatedMonthlyValue": 900,
+      "howToApply": "Apply through your local Public Housing Authority (PHA). Waitlists are common and may be years long.",
+      "applicationUrl": "https://www.hud.gov/program_offices/public_indian_housing/programs/hcv",
+      "eligibility": {
+        "ageRequirement": null,
+        "income": {
+          "type": "area_median_income",
+          "limit": 50,
+          "description": "Income at or below 50% of Area Median Income (AMI); 75% of vouchers must go to those at ≤30% AMI"
+        },
+        "assets": null,
+        "disability": "not_required",
+        "housingStatus": "renter",
+        "seniorPriority": true
+      },
+      "states": {
+        "NY": { "available": true, "notes": "Multiple PHAs; NYC has NYCHA with very long waitlists" },
+        "FL": { "available": true, "notes": "Contact county housing authority" },
+        "TX": { "available": true, "notes": "Contact local PHA; some waitlists open periodically" },
+        "CA": { "available": true, "notes": "High demand; waitlists often 5-10 years in major cities" },
+        "PA": { "available": true, "notes": "Contact local PHA; Philadelphia and Pittsburgh have separate lists" }
+      },
+      "recertification": { "frequency": "annual", "method": "pha_income_review" }
+    },
+    {
+      "id": "weatherization",
+      "name": "Weatherization Assistance Program (WAP)",
+      "level": "federal_state",
+      "category": "utilities",
+      "description": "Free home energy efficiency improvements including insulation, air sealing, furnace repair/replacement, and more. Average value ~$7,500 per home.",
+      "estimatedAnnualValue": 7500,
+      "estimatedMonthlyValue": null,
+      "howToApply": "Apply through your state or local weatherization agency. Priority given to seniors and disabled.",
+      "applicationUrl": "https://www.energy.gov/scep/wap/weatherization-assistance-program",
+      "eligibility": {
+        "ageRequirement": null,
+        "income": {
+          "type": "fpl_percent",
+          "individualLimit": 200,
+          "coupleLimit": 200,
+          "description": "At or below 200% of FPL"
+        },
+        "assets": null,
+        "disability": "not_required",
+        "seniorPriority": true
+      },
+      "states": {
+        "NY": { "available": true, "notes": "Administered through NYSERDA and local agencies" },
+        "FL": { "available": true, "notes": "Limited due to climate; focus on cooling efficiency" },
+        "TX": { "available": true, "notes": "Administered through TDHCA" },
+        "CA": { "available": true, "notes": "Administered through CSD and local agencies" },
+        "PA": { "available": true, "notes": "Administered through PA DHS and community action agencies" }
+      },
+      "recertification": { "frequency": "one_time", "method": "not_applicable" }
+    },
+    {
+      "id": "nfcsp",
+      "name": "National Family Caregiver Support Program (NFCSP)",
+      "level": "federal",
+      "category": "support",
+      "description": "Provides information, respite care, counseling, training, and supplemental services to family caregivers of older adults.",
+      "estimatedAnnualValue": 3000,
+      "estimatedMonthlyValue": 250,
+      "howToApply": "Contact your local Area Agency on Aging (AAA) or call the Eldercare Locator at 1-800-677-1116.",
+      "applicationUrl": "https://eldercare.acl.gov/",
+      "eligibility": {
+        "ageRequirement": { "careRecipientMinAge": 60 },
+        "income": null,
+        "assets": null,
+        "disability": "not_required",
+        "caregiverProgram": true,
+        "description": "For family caregivers of persons age 60+, or grandparents/relative caregivers age 55+ raising children"
+      },
+      "states": {
+        "NY": { "available": true, "notes": "Administered through NY Office for the Aging" },
+        "FL": { "available": true, "notes": "Administered through FL DOEA and local AAAs" },
+        "TX": { "available": true, "notes": "Administered through TX HHS" },
+        "CA": { "available": true, "notes": "Administered through CA Dept of Aging and local AAAs" },
+        "PA": { "available": true, "notes": "Administered through PA Dept of Aging and local AAAs" }
+      },
+      "recertification": { "frequency": "varies", "method": "aaa_review" }
+    },
+    {
+      "id": "oaa-congregate-meals",
+      "name": "Older Americans Act - Congregate & Home-Delivered Meals",
+      "level": "federal",
+      "category": "food",
+      "description": "Free or low-cost nutritious meals at senior centers (congregate) or delivered to homebound seniors (Meals on Wheels).",
+      "estimatedAnnualValue": 2600,
+      "estimatedMonthlyValue": 217,
+      "howToApply": "Contact your local Area Agency on Aging or senior center. No income test required.",
+      "applicationUrl": "https://eldercare.acl.gov/",
+      "eligibility": {
+        "ageRequirement": { "minAge": 60 },
+        "income": null,
+        "assets": null,
+        "disability": "not_required",
+        "noMeansTest": true,
+        "description": "Available to all persons 60+ and their spouses. Priority for those with greatest economic/social need."
+      },
+      "states": {
+        "NY": { "available": true, "notes": "Extensive network through NYC Dept for the Aging and county OFAs" },
+        "FL": { "available": true, "notes": "Through FL DOEA and local senior centers" },
+        "TX": { "available": true, "notes": "Through TX HHS and local AAAs" },
+        "CA": { "available": true, "notes": "Through CA Dept of Aging and local AAAs" },
+        "PA": { "available": true, "notes": "Through PA Dept of Aging and local AAAs" }
+      },
+      "recertification": { "frequency": "none", "method": "not_applicable" }
+    },
+    {
+      "id": "social-security-retirement",
+      "name": "Social Security Retirement Benefits",
+      "level": "federal",
+      "category": "financial",
+      "description": "Monthly retirement benefits based on lifetime earnings. Can claim as early as 62 (reduced) or delay to 70 (increased).",
+      "estimatedAnnualValue": 22000,
+      "estimatedMonthlyValue": 1833,
+      "howToApply": "Apply online at ssa.gov up to 4 months before you want benefits to start.",
+      "applicationUrl": "https://www.ssa.gov/retirement/",
+      "eligibility": {
+        "ageRequirement": { "minAge": 62 },
+        "income": null,
+        "assets": null,
+        "disability": "not_required",
+        "workHistory": "Must have 40 work credits (about 10 years of work)"
+      },
+      "states": {
+        "NY": { "available": true },
+        "FL": { "available": true },
+        "TX": { "available": true },
+        "CA": { "available": true },
+        "PA": { "available": true }
+      },
+      "recertification": { "frequency": "none", "method": "automatic" }
+    },
+    {
+      "id": "social-security-survivor",
+      "name": "Social Security Survivor Benefits",
+      "level": "federal",
+      "category": "financial",
+      "description": "Monthly benefits for surviving spouses age 60+ (50+ if disabled). Based on deceased spouse's earnings record.",
+      "estimatedAnnualValue": 18000,
+      "estimatedMonthlyValue": 1500,
+      "howToApply": "Call SSA at 1-800-772-1213 or visit local office. Cannot apply online for survivor benefits.",
+      "applicationUrl": "https://www.ssa.gov/survivors/",
+      "eligibility": {
+        "ageRequirement": { "minAge": 60, "minAgeIfDisabled": 50 },
+        "income": null,
+        "assets": null,
+        "disability": "not_required",
+        "maritalStatus": "widowed",
+        "lifeEvent": "spouse_passed"
+      },
+      "states": {
+        "NY": { "available": true },
+        "FL": { "available": true },
+        "TX": { "available": true },
+        "CA": { "available": true },
+        "PA": { "available": true }
+      },
+      "recertification": { "frequency": "none", "method": "automatic" }
+    },
+    {
+      "id": "lifeline",
+      "name": "Lifeline Phone/Internet Discount",
+      "level": "federal",
+      "category": "utilities",
+      "description": "Discount of up to $9.25/month on phone or internet service for qualifying low-income households.",
+      "estimatedAnnualValue": 111,
+      "estimatedMonthlyValue": 9,
+      "howToApply": "Apply online at lifelinesupport.org or through your phone/internet provider.",
+      "applicationUrl": "https://www.lifelinesupport.org/",
+      "eligibility": {
+        "ageRequirement": null,
+        "income": {
+          "type": "fpl_percent",
+          "individualLimit": 135,
+          "coupleLimit": 135,
+          "description": "Income at or below 135% FPL, or participation in qualifying programs (Medicaid, SNAP, SSI, etc.)"
+        },
+        "assets": null,
+        "disability": "not_required",
+        "categoricalEligibility": ["medicaid", "snap", "ssi", "federal_public_housing", "va_pension"]
+      },
+      "states": {
+        "NY": { "available": true },
+        "FL": { "available": true },
+        "TX": { "available": true },
+        "CA": { "available": true, "notes": "CA also has California LifeLine with additional $14.85/month discount" },
+        "PA": { "available": true }
+      },
+      "recertification": { "frequency": "annual", "method": "usac_recertification" }
+    },
+    {
+      "id": "pace",
+      "name": "PACE (Program of All-Inclusive Care for the Elderly)",
+      "level": "federal_state",
+      "category": "healthcare",
+      "description": "Comprehensive medical and social services for frail elderly who qualify for nursing home level of care but want to remain at home.",
+      "estimatedAnnualValue": 30000,
+      "estimatedMonthlyValue": 2500,
+      "howToApply": "Contact a PACE organization in your area. Find locations at npaonline.org.",
+      "applicationUrl": "https://www.npaonline.org/find-a-pace-program",
+      "eligibility": {
+        "ageRequirement": { "minAge": 55 },
+        "income": {
+          "type": "medicaid_eligible",
+          "description": "Must be Medicaid-eligible or able to pay privately. Most participants are dual-eligible (Medicare + Medicaid)."
+        },
+        "assets": null,
+        "disability": "not_required",
+        "nursingHomeLevelCare": true,
+        "mustLiveInServiceArea": true
+      },
+      "states": {
+        "NY": { "available": true, "locations": "Multiple locations in NYC, Long Island, upstate" },
+        "FL": { "available": true, "locations": "Limited locations" },
+        "TX": { "available": true, "locations": "Locations in major metro areas" },
+        "CA": { "available": true, "locations": "Extensive network statewide" },
+        "PA": { "available": true, "locations": "Multiple locations including Philadelphia, Pittsburgh" }
+      },
+      "recertification": { "frequency": "semi_annual", "method": "pace_team_assessment" }
+    },
+    {
+      "id": "ny-epic",
+      "name": "New York EPIC (Elderly Pharmaceutical Insurance Coverage)",
+      "level": "state",
+      "category": "healthcare",
+      "description": "NY state program that helps seniors pay for prescription drugs by covering Medicare Part D costs.",
+      "estimatedAnnualValue": 1200,
+      "estimatedMonthlyValue": 100,
+      "howToApply": "Apply by mail or phone through NY DOH. Call 1-800-332-3742.",
+      "applicationUrl": "https://www.health.ny.gov/health_care/epic/",
+      "eligibility": {
+        "ageRequirement": { "minAge": 65 },
+        "income": {
+          "type": "fixed",
+          "individualLimit": 75000,
+          "coupleLimit": 100000,
+          "description": "Fee plan for income $20,001-$75,000 (single) or $26,001-$100,000 (married)"
+        },
+        "assets": null,
+        "disability": "not_required",
+        "nyResidentRequired": true
+      },
+      "states": {
+        "NY": { "available": true },
+        "FL": { "available": false },
+        "TX": { "available": false },
+        "CA": { "available": false },
+        "PA": { "available": false }
+      },
+      "recertification": { "frequency": "annual", "method": "mail_renewal" }
+    },
+    {
+      "id": "ca-medi-cal-hcbs",
+      "name": "California Medi-Cal Home and Community-Based Services (IHSS)",
+      "level": "state",
+      "category": "support",
+      "description": "In-Home Supportive Services (IHSS) provides personal care, housekeeping, meal preparation, and other help to remain safely at home.",
+      "estimatedAnnualValue": 18000,
+      "estimatedMonthlyValue": 1500,
+      "howToApply": "Apply through your county social services office or call IHSS at your county.",
+      "applicationUrl": "https://www.cdss.ca.gov/in-home-supportive-services",
+      "eligibility": {
+        "ageRequirement": { "minAge": 65, "orDisabled": true },
+        "income": {
+          "type": "medicaid_eligible",
+          "description": "Must be Medi-Cal eligible"
+        },
+        "assets": null,
+        "disability": "not_required_if_aged",
+        "functionalNeed": true
+      },
+      "states": {
+        "NY": { "available": false },
+        "FL": { "available": false },
+        "TX": { "available": false },
+        "CA": { "available": true },
+        "PA": { "available": false }
+      },
+      "recertification": { "frequency": "annual", "method": "county_reassessment" }
+    },
+    {
+      "id": "ny-medicaid-hcbs",
+      "name": "New York Medicaid HCBS Waiver (MLTC/MAP)",
+      "level": "state",
+      "category": "support",
+      "description": "Managed Long-Term Care providing home health aides, personal care, adult day care, and other services to avoid nursing home placement.",
+      "estimatedAnnualValue": 20000,
+      "estimatedMonthlyValue": 1667,
+      "howToApply": "Apply through NY Medicaid. Must enroll in a Managed Long-Term Care (MLTC) plan if needing 120+ days of community-based long-term care.",
+      "applicationUrl": "https://www.health.ny.gov/health_care/medicaid/program/longterm/mltc.htm",
+      "eligibility": {
+        "ageRequirement": { "minAge": 18 },
+        "income": {
+          "type": "medicaid_eligible",
+          "description": "Must be Medicaid eligible; NY uses spousal impoverishment rules for community-based care"
+        },
+        "assets": null,
+        "disability": "not_required",
+        "nursingHomeLevelCare": true,
+        "functionalNeed": true
+      },
+      "states": {
+        "NY": { "available": true },
+        "FL": { "available": false },
+        "TX": { "available": false },
+        "CA": { "available": false },
+        "PA": { "available": false }
+      },
+      "recertification": { "frequency": "semi_annual", "method": "plan_reassessment" }
+    },
+    {
+      "id": "fl-medicaid-hcbs",
+      "name": "Florida Statewide Medicaid Managed Care Long-Term Care (SMMC LTC)",
+      "level": "state",
+      "category": "support",
+      "description": "Home and community-based services through managed care plans including personal care, homemaker, adult day health, respite care.",
+      "estimatedAnnualValue": 15000,
+      "estimatedMonthlyValue": 1250,
+      "howToApply": "Apply through FL DCF for Medicaid, then request SMMC LTC enrollment through CARES assessment.",
+      "applicationUrl": "https://www.myflfamilies.com/medicaid",
+      "eligibility": {
+        "ageRequirement": { "minAge": 65, "orDisabled": true },
+        "income": {
+          "type": "medicaid_eligible",
+          "description": "Must be Medicaid eligible and meet nursing facility level of care"
+        },
+        "assets": {
+          "individualLimit": 2000,
+          "coupleLimit": 3000
+        },
+        "disability": "not_required_if_aged",
+        "nursingHomeLevelCare": true
+      },
+      "states": {
+        "NY": { "available": false },
+        "FL": { "available": true },
+        "TX": { "available": false },
+        "CA": { "available": false },
+        "PA": { "available": false }
+      },
+      "recertification": { "frequency": "annual", "method": "cares_reassessment" }
+    },
+    {
+      "id": "tx-star-plus",
+      "name": "Texas STAR+PLUS Medicaid HCBS",
+      "level": "state",
+      "category": "support",
+      "description": "Managed care program for aged and disabled Texans providing personal attendant services, home modifications, respite, and more.",
+      "estimatedAnnualValue": 14000,
+      "estimatedMonthlyValue": 1167,
+      "howToApply": "Apply through TX HHSC for Medicaid, then assessed for STAR+PLUS HCBS.",
+      "applicationUrl": "https://www.hhs.texas.gov/services/health/medicaid-chip/programs-services/star-plus",
+      "eligibility": {
+        "ageRequirement": { "minAge": 65, "orDisabled": true },
+        "income": {
+          "type": "medicaid_eligible",
+          "description": "Must be Medicaid eligible in TX"
+        },
+        "assets": {
+          "individualLimit": 2000,
+          "coupleLimit": 3000
+        },
+        "disability": "not_required_if_aged",
+        "functionalNeed": true
+      },
+      "states": {
+        "NY": { "available": false },
+        "FL": { "available": false },
+        "TX": { "available": true },
+        "CA": { "available": false },
+        "PA": { "available": false }
+      },
+      "recertification": { "frequency": "annual", "method": "managed_care_review" }
+    },
+    {
+      "id": "pa-aging-waiver",
+      "name": "Pennsylvania Aging Waiver (HCBS)",
+      "level": "state",
+      "category": "support",
+      "description": "Home and community-based services for seniors 60+ including personal care, home modifications, adult day, respite, and more.",
+      "estimatedAnnualValue": 16000,
+      "estimatedMonthlyValue": 1333,
+      "howToApply": "Contact your local Area Agency on Aging or PA OLTL at 1-800-753-8827.",
+      "applicationUrl": "https://www.aging.pa.gov/aging-services/Pages/default.aspx",
+      "eligibility": {
+        "ageRequirement": { "minAge": 60 },
+        "income": {
+          "type": "fixed",
+          "individualLimit": 29724,
+          "description": "300% of SSI federal benefit rate"
+        },
+        "assets": {
+          "individualLimit": 8000
+        },
+        "disability": "not_required",
+        "functionalNeed": true,
+        "nursingHomeLevelCare": true
+      },
+      "states": {
+        "NY": { "available": false },
+        "FL": { "available": false },
+        "TX": { "available": false },
+        "CA": { "available": false },
+        "PA": { "available": true }
+      },
+      "recertification": { "frequency": "annual", "method": "aaa_reassessment" }
+    },
+    {
+      "id": "property-tax-senior",
+      "name": "Senior Property Tax Exemption / Freeze",
+      "level": "state",
+      "category": "financial",
+      "description": "Reduced property taxes or frozen assessments for senior homeowners. Programs vary significantly by state and county.",
+      "estimatedAnnualValue": 1500,
+      "estimatedMonthlyValue": 125,
+      "howToApply": "Apply through your county tax assessor's office. Usually requires annual or one-time application.",
+      "applicationUrl": null,
+      "eligibility": {
+        "ageRequirement": { "minAge": 65 },
+        "income": {
+          "type": "varies_by_state",
+          "description": "Income limits vary by state and county"
+        },
+        "assets": null,
+        "disability": "not_required",
+        "housingStatus": "owner"
+      },
+      "states": {
+        "NY": { "available": true, "programName": "STAR (School Tax Relief)", "incomeLimit": 107300, "notes": "Enhanced STAR for 65+ with income ≤$107,300; provides school tax reduction" },
+        "FL": { "available": true, "programName": "Homestead + Additional Senior Exemption", "incomeLimit": 36614, "notes": "$50K homestead + additional $50K exemption for 65+ with income ≤$36,614" },
+        "TX": { "available": true, "programName": "Over-65 Homestead Exemption", "incomeLimit": null, "notes": "Mandatory $10K school tax exemption + tax ceiling freeze at 65; no income limit for basic exemption" },
+        "CA": { "available": true, "programName": "Prop 60/90 + Senior Exemption", "incomeLimit": null, "notes": "Prop 19 allows transfer of tax base; some counties offer additional senior exemptions" },
+        "PA": { "available": true, "programName": "Property Tax/Rent Rebate", "incomeLimit": 45000, "notes": "Rebate of up to $1,000 for homeowners 65+ with income ≤$45,000 (including 50% of Social Security)" }
+      },
+      "recertification": { "frequency": "annual_or_one_time", "method": "county_assessor" }
+    }
+  ]
+}
